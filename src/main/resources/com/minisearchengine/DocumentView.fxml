@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.minisearchengine.controller.DocumentController"
+        styleClass="view-container"
+        spacing="0">
+
+    <!-- =====================================================================
+         HEADER
+         ===================================================================== -->
+    <VBox styleClass="view-header" spacing="4">
+        <padding><Insets top="28" right="32" bottom="20" left="32"/></padding>
+        <Label text="Input Dokumen" styleClass="view-title"/>
+        <Label text="Tambah dokumen baru untuk diindeks ke search engine" styleClass="view-subtitle"/>
+    </VBox>
+
+    <!-- =====================================================================
+         FORM INPUT
+         ===================================================================== -->
+    <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+        <VBox spacing="24">
+            <padding><Insets top="20" right="32" bottom="32" left="32"/></padding>
+
+            <!-- Nama Dokumen -->
+            <VBox spacing="8">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-heading" iconSize="14" styleClass="field-icon"/>
+                    <Label text="Nama Dokumen" styleClass="field-label"/>
+                    <Label text="*" styleClass="field-required"/>
+                </HBox>
+                <TextField fx:id="fieldName"
+                           promptText="Contoh: Pengantar Struktur Data"
+                           styleClass="text-field"
+                           maxWidth="Infinity"/>
+                <Label fx:id="errName"
+                       text=""
+                       styleClass="field-error"
+                       visible="false"
+                       managed="false"/>
+            </VBox>
+
+            <!-- Isi Dokumen -->
+            <VBox spacing="8">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-align-left" iconSize="14" styleClass="field-icon"/>
+                    <Label text="Isi Dokumen" styleClass="field-label"/>
+                    <Label text="*" styleClass="field-required"/>
+                </HBox>
+                <TextArea fx:id="fieldContent"
+                          promptText="Masukkan isi dokumen di sini..."
+                          styleClass="text-area"
+                          prefRowCount="10"
+                          wrapText="true"/>
+                <Label fx:id="errContent"
+                       text=""
+                       styleClass="field-error"
+                       visible="false"
+                       managed="false"/>
+                <HBox alignment="CENTER_RIGHT">
+                    <Label fx:id="lblWordCount" text="0 kata" styleClass="word-count"/>
+                </HBox>
+            </VBox>
+
+            <!-- Preview token -->
+            <VBox fx:id="tokenPreview" spacing="8" visible="false" managed="false">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-tags" iconSize="14" styleClass="field-icon"/>
+                    <Label text="Preview Keyword Terdeteksi" styleClass="field-label"/>
+                </HBox>
+                <FlowPane fx:id="tokenPane"
+                          styleClass="token-pane"
+                          hgap="8" vgap="8">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                </FlowPane>
+                <Label text="* Stopword sudah dihapus otomatis" styleClass="field-hint"/>
+            </VBox>
+
+            <!-- Tombol aksi -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="btnPreview"
+                        text="Preview Token"
+                        styleClass="btn-secondary"
+                        onAction="#onPreview">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-eye" iconSize="14" styleClass="btn-icon-dark"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnReset"
+                        text="Reset"
+                        styleClass="btn-ghost"
+                        onAction="#onReset">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-undo" iconSize="14"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSubmit"
+                        text="Tambah Dokumen"
+                        styleClass="btn-primary"
+                        defaultButton="true"
+                        onAction="#onSubmit">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-plus" iconSize="14" styleClass="btn-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <!-- Notifikasi sukses -->
+            <HBox fx:id="notifSuccess"
+                  styleClass="notif-success"
+                  spacing="10"
+                  alignment="CENTER_LEFT"
+                  visible="false"
+                  managed="false">
+                <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                <FontIcon iconLiteral="fas-check-circle" iconSize="16" styleClass="notif-icon"/>
+                <Label fx:id="lblSuccess" text="" styleClass="notif-text" wrapText="true"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <!-- =====================================================================
+         DAFTAR DOKUMEN TERINDEKS
+         ===================================================================== -->
+    <VBox styleClass="doc-list-section" spacing="10">
+        <padding><Insets top="16" right="32" bottom="20" left="32"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <FontIcon iconLiteral="fas-database" iconSize="14" styleClass="field-icon"/>
+            <Label text="Dokumen Terindeks" styleClass="section-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblIndexedCount" text="0 dokumen" styleClass="stat-value"/>
+        </HBox>
+
+        <ListView fx:id="listDocuments"
+                  styleClass="doc-list"
+                  prefHeight="140"
+                  maxHeight="140">
+            <placeholder>
+                <Label text="Belum ada dokumen" styleClass="word-count"/>
+            </placeholder>
+        </ListView>
+
+    </VBox>
+
+</VBox>

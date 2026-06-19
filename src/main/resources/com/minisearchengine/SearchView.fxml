@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.minisearchengine.controller.SearchController"
+        styleClass="view-container"
+        spacing="0">
+
+    <!-- HEADER -->
+    <VBox styleClass="view-header" spacing="4">
+        <padding><Insets top="28" right="32" bottom="20" left="32"/></padding>
+        <Label text="Pencarian Dokumen" styleClass="view-title"/>
+        <Label text="Cari keyword di seluruh dokumen yang sudah diindeks" styleClass="view-subtitle"/>
+    </VBox>
+
+    <!-- SEARCH BAR -->
+
+    <VBox styleClass="search-bar-section" spacing="12">
+        <padding><Insets top="20" right="32" bottom="16" left="32"/></padding>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+
+            <TextField
+                    fx:id="searchField"
+                    promptText="Ketik keyword pencarian..."
+                    styleClass="search-field-unified"
+                    HBox.hgrow="ALWAYS"
+                    onKeyPressed="#onSearchKeyPressed"/>
+
+            <Button fx:id="btnSearch"
+                    text="Cari"
+                    styleClass="btn-primary"
+                    defaultButton="true"
+                    onAction="#onSearch">
+                <graphic>
+                    <FontIcon iconLiteral="fas-search" iconSize="13" styleClass="btn-icon"/>
+                </graphic>
+            </Button>
+
+        </HBox>
+
+        <HBox fx:id="suggestionBar" spacing="8" alignment="CENTER_LEFT" visible="false" managed="false">
+            <Label text="Coba juga:" styleClass="suggestion-label"/>
+            <HBox fx:id="suggestionChips" spacing="6"/>
+        </HBox>
+    </VBox>
+    <!-- STATUS BAR -->
+    <HBox fx:id="statusBar"
+          styleClass="status-bar"
+          spacing="12"
+          alignment="CENTER_LEFT"
+          visible="false"
+          managed="false">
+        <padding><Insets top="10" right="32" bottom="10" left="32"/></padding>
+        <FontIcon fx:id="statusIcon" iconLiteral="fas-check-circle" iconSize="14" styleClass="status-icon-ok"/>
+        <Label fx:id="lblStatus" text="" styleClass="status-text"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblQueryTime" text="" styleClass="status-time"/>
+    </HBox>
+
+    <!-- AREA HASIL -->
+    <VBox VBox.vgrow="ALWAYS" spacing="0">
+
+        <!-- Placeholder: belum ada pencarian -->
+        <VBox fx:id="placeholderEmpty"
+              styleClass="placeholder"
+              alignment="CENTER"
+              VBox.vgrow="ALWAYS"
+              spacing="12">
+            <FontIcon iconLiteral="fas-search" iconSize="48" styleClass="placeholder-icon"/>
+            <Label text="Belum ada pencarian" styleClass="placeholder-title"/>
+            <Label text="Masukkan keyword di atas untuk mulai mencari dokumen"
+                   styleClass="placeholder-subtitle"
+                   wrapText="true"
+                   textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Placeholder: tidak ditemukan -->
+        <VBox fx:id="placeholderNotFound"
+              styleClass="placeholder"
+              alignment="CENTER"
+              VBox.vgrow="ALWAYS"
+              spacing="12"
+              visible="false"
+              managed="false">
+            <FontIcon iconLiteral="fas-folder-open" iconSize="48" styleClass="placeholder-icon-warn"/>
+            <Label fx:id="lblNotFound" text="Tidak ada hasil" styleClass="placeholder-title"/>
+            <Label text="Coba keyword lain atau tambah dokumen baru"
+                   styleClass="placeholder-subtitle"
+                   wrapText="true"
+                   textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Tabel hasil pencarian -->
+        <VBox fx:id="resultsSection"
+              VBox.vgrow="ALWAYS"
+              spacing="0"
+              visible="false"
+              managed="false">
+
+            <HBox styleClass="results-header" alignment="CENTER_LEFT" spacing="16">
+                <padding><Insets top="16" right="32" bottom="8" left="32"/></padding>
+                <Label fx:id="lblResultCount" text="0 hasil ditemukan" styleClass="results-count"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Urutan:" styleClass="sort-label"/>
+                <ComboBox fx:id="cmbSortOrder" styleClass="combo-sort" onAction="#onSortChanged"/>
+            </HBox>
+
+            <TableView fx:id="tableResults"
+                       styleClass="results-table"
+                       VBox.vgrow="ALWAYS"
+                       onMouseClicked="#onRowClicked">
+                <padding><Insets top="8" right="24" bottom="24" left="24"/></padding>
+                <columns>
+                    <TableColumn fx:id="colRank"
+                                 text="#"
+                                 prefWidth="48"
+                                 minWidth="48"
+                                 maxWidth="48"
+                                 styleClass="col-rank"
+                                 resizable="false"/>
+                    <TableColumn fx:id="colName"
+                                 text="Nama Dokumen"
+                                 prefWidth="220"
+                                 minWidth="150"/>
+                    <TableColumn fx:id="colSnippet"
+                                 text="Ringkasan Konten"
+                                 prefWidth="400"
+                                 minWidth="200"/>
+                    <TableColumn fx:id="colScore"
+                                 text="Skor TF-IDF"
+                                 prefWidth="110"
+                                 minWidth="80"
+                                 styleClass="col-score"/>
+                    <TableColumn fx:id="colRelevance"
+                                 text="Relevansi"
+                                 prefWidth="120"
+                                 minWidth="100"
+                                 styleClass="col-relevance"/>
+                </columns>
+                <placeholder>
+                    <Label text="Tidak ada data" styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+
+        </VBox>
+    </VBox>
+
+</VBox>

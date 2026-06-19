@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.minisearchengine.controller.MainController"
+        styleClass="root-pane"
+        minWidth="900"
+        minHeight="600"
+        prefWidth="1100"
+        prefHeight="700">
+
+    <!-- =====================================================================
+         KIRI: Sidebar navigasi
+         ===================================================================== -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="0">
+
+            <!-- Logo / Judul Aplikasi -->
+            <VBox styleClass="sidebar-header" spacing="4">
+                <padding><Insets top="28" right="20" bottom="24" left="20"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-search" iconSize="20" styleClass="logo-icon"/>
+                    <Label text="MiniSearch" styleClass="app-title"/>
+                </HBox>
+                <Label text="Search Engine" styleClass="app-subtitle"/>
+            </VBox>
+
+            <!-- Divider -->
+            <Separator styleClass="sidebar-divider"/>
+
+            <!-- Menu Navigasi Utama -->
+            <VBox spacing="2">
+                <padding><Insets top="16" right="12" bottom="8" left="12"/></padding>
+                <Label text="MENU" styleClass="nav-section-label"/>
+
+                <!-- Tombol Search — aktif by default -->
+                <Button fx:id="btnSearch"
+                        text="Pencarian"
+                        styleClass="nav-btn"
+                        maxWidth="Infinity"
+                        onAction="#showSearchView">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-search" iconSize="15" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <!-- Tombol Input Dokumen -->
+                <Button fx:id="btnDocument"
+                        text="Input Dokumen"
+                        styleClass="nav-btn"
+                        maxWidth="Infinity"
+                        onAction="#showDocumentView">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-file-alt" iconSize="15" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <!-- Tombol History -->
+                <Button fx:id="btnHistory"
+                        text="Search History"
+                        styleClass="nav-btn"
+                        maxWidth="Infinity"
+                        onAction="#showHistoryView">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-history" iconSize="15" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Divider -->
+            <Separator styleClass="sidebar-divider"/>
+
+            <!-- Stats Panel -->
+            <VBox styleClass="stats-panel" spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="STATISTIK" styleClass="nav-section-label"/>
+
+                <HBox styleClass="stat-row" spacing="8" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-file" iconSize="12" styleClass="stat-icon"/>
+                    <Label text="Dokumen:" styleClass="stat-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblDocCount" text="0" styleClass="stat-value"/>
+                </HBox>
+
+                <HBox styleClass="stat-row" spacing="8" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-tags" iconSize="12" styleClass="stat-icon"/>
+                    <Label text="Keyword:" styleClass="stat-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblKeywordCount" text="0" styleClass="stat-value"/>
+                </HBox>
+
+                <HBox styleClass="stat-row" spacing="8" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-clock" iconSize="12" styleClass="stat-icon"/>
+                    <Label text="History:" styleClass="stat-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblHistoryCount" text="0" styleClass="stat-value"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- =====================================================================
+         TENGAH: Area konten utama (diganti dinamis oleh controller)
+         ===================================================================== -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

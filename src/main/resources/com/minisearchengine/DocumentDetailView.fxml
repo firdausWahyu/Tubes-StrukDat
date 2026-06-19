@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.minisearchengine.controller.DocumentDetailController"
+        styleClass="view-container"
+        spacing="0">
+
+    <!-- =====================================================================
+         HEADER — nama dokumen + tombol kembali
+         ===================================================================== -->
+    <HBox styleClass="view-header" alignment="CENTER_LEFT" spacing="14">
+        <padding><Insets top="20" right="32" bottom="20" left="24"/></padding>
+
+        <!-- Tombol kembali -->
+        <Button fx:id="btnBack"
+                styleClass="btn-back"
+                onAction="#onBack">
+            <graphic>
+                <FontIcon iconLiteral="fas-arrow-left" iconSize="15"/>
+            </graphic>
+        </Button>
+
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblDocName" text="" styleClass="view-title"/>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-align-left" iconSize="11" styleClass="meta-icon"/>
+                    <Label fx:id="lblWordCount" text="" styleClass="meta-label"/>
+                </HBox>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-hashtag" iconSize="11" styleClass="meta-icon"/>
+                    <Label fx:id="lblDocId" text="" styleClass="meta-label"/>
+                </HBox>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fas-search" iconSize="11" styleClass="meta-icon"/>
+                    <Label fx:id="lblQueryContext" text="" styleClass="meta-label-accent"/>
+                </HBox>
+            </HBox>
+        </VBox>
+
+        <!-- Score badge -->
+        <VBox fx:id="scoreBadge" styleClass="score-badge" alignment="CENTER" spacing="2">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label fx:id="lblScoreValue" text="" styleClass="score-badge-value"/>
+            <Label text="TF-IDF Score" styleClass="score-badge-label"/>
+        </VBox>
+
+        <!-- Rank badge -->
+        <VBox fx:id="rankBadge" styleClass="rank-badge" alignment="CENTER" spacing="2">
+            <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+            <Label fx:id="lblRank" text="" styleClass="rank-badge-value"/>
+            <Label text="Rank" styleClass="rank-badge-label"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- =====================================================================
+         KONTEN UTAMA: dua panel
+         ===================================================================== -->
+    <HBox VBox.vgrow="ALWAYS" spacing="0">
+
+        <!-- KIRI: Isi dokumen -->
+        <VBox HBox.hgrow="ALWAYS" spacing="0">
+
+            <!-- Sub-header -->
+            <HBox styleClass="panel-subheader" alignment="CENTER_LEFT" spacing="8">
+                <padding><Insets top="12" right="20" bottom="12" left="24"/></padding>
+                <FontIcon iconLiteral="fas-file-alt" iconSize="13" styleClass="panel-icon"/>
+                <Label text="Isi Dokumen" styleClass="panel-title"/>
+            </HBox>
+
+            <Separator styleClass="pane-divider"/>
+
+            <!-- Teks dokumen — highlight keyword -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+                <VBox spacing="0">
+                    <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+                    <TextArea fx:id="txtContent"
+                              styleClass="doc-content-area"
+                              wrapText="true"
+                              editable="false"
+                              VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </ScrollPane>
+
+        </VBox>
+
+        <!-- Divider vertikal -->
+        <Separator orientation="VERTICAL" styleClass="vertical-divider"/>
+
+        <!-- KANAN: Breakdown relevansi -->
+        <VBox prefWidth="340" minWidth="280" spacing="0" styleClass="breakdown-pane">
+
+            <!-- Sub-header -->
+            <HBox styleClass="panel-subheader" alignment="CENTER_LEFT" spacing="8">
+                <padding><Insets top="12" right="20" bottom="12" left="16"/></padding>
+                <FontIcon iconLiteral="fas-chart-bar" iconSize="13" styleClass="panel-icon-accent"/>
+                <Label text="Breakdown Relevansi" styleClass="panel-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnBreakdown"
+                        text="Hitung"
+                        styleClass="btn-breakdown"
+                        onAction="#onShowBreakdown">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-calculator" iconSize="12" styleClass="btn-icon-dark"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <Separator styleClass="pane-divider"/>
+
+            <!-- Placeholder sebelum breakdown dihitung -->
+            <VBox fx:id="breakdownPlaceholder"
+                  alignment="CENTER"
+                  VBox.vgrow="ALWAYS"
+                  spacing="10">
+                <padding><Insets top="40" right="20" bottom="40" left="20"/></padding>
+                <FontIcon iconLiteral="fas-chart-bar" iconSize="36" styleClass="placeholder-icon"/>
+                <Label text="Klik tombol Hitung" styleClass="placeholder-title"/>
+                <Label text="untuk melihat breakdown TF-IDF per keyword"
+                       styleClass="placeholder-subtitle"
+                       wrapText="true"
+                       textAlignment="CENTER"/>
+            </VBox>
+
+            <!-- Hasil breakdown -->
+            <VBox fx:id="breakdownContent"
+                  VBox.vgrow="ALWAYS"
+                  spacing="0"
+                  visible="false"
+                  managed="false">
+
+                <!-- Summary total score -->
+                <HBox styleClass="breakdown-summary" alignment="CENTER_LEFT" spacing="12">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <VBox spacing="2">
+                        <Label text="Total Score" styleClass="summary-label"/>
+                        <Label fx:id="lblTotalScore" text="" styleClass="summary-value"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox spacing="2" alignment="CENTER_RIGHT">
+                        <Label text="Relevansi" styleClass="summary-label"/>
+                        <Label fx:id="lblRelevanceLabel" text="" styleClass="summary-relevance"/>
+                    </VBox>
+                </HBox>
+
+                <Separator styleClass="pane-divider"/>
+
+                <!-- Tabel breakdown per token -->
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+                    <VBox fx:id="breakdownRows" spacing="1">
+                        <padding><Insets top="8" right="12" bottom="12" left="12"/></padding>
+                        <!-- Diisi dinamis oleh controller -->
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Legend -->
+                <VBox styleClass="breakdown-legend" spacing="6">
+                    <padding><Insets top="10" right="16" bottom="12" left="16"/></padding>
+                    <Label text="KETERANGAN" styleClass="legend-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="TF" styleClass="legend-key"/>
+                        <Label text="= frekuensi kata / total kata dokumen" styleClass="legend-val"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="IDF" styleClass="legend-key"/>
+                        <Label text="= log((N+1)/(df+1)) + 1" styleClass="legend-val"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Score" styleClass="legend-key"/>
+                        <Label text="= TF × IDF" styleClass="legend-val"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+</VBox>

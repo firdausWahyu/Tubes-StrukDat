@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.minisearchengine.controller.HistoryController"
+        styleClass="view-container"
+        spacing="0">
+
+    <!-- =====================================================================
+         HEADER
+         ===================================================================== -->
+    <VBox styleClass="view-header" spacing="4">
+        <padding><Insets top="28" right="32" bottom="20" left="32"/></padding>
+        <Label text="Search History" styleClass="view-title"/>
+        <Label text="Riwayat pencarian dan saran keyword terkait" styleClass="view-subtitle"/>
+    </VBox>
+
+    <!-- =====================================================================
+         KONTEN: dua kolom
+         ===================================================================== -->
+    <HBox VBox.vgrow="ALWAYS" spacing="0">
+
+        <!-- KIRI: Search History -->
+        <VBox HBox.hgrow="ALWAYS" spacing="0" styleClass="history-pane">
+
+            <!-- Sub-header -->
+            <HBox styleClass="pane-header" alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets top="16" right="20" bottom="12" left="24"/></padding>
+                <FontIcon iconLiteral="fas-history" iconSize="14" styleClass="pane-header-icon"/>
+                <Label text="Riwayat Pencarian" styleClass="pane-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnClearHistory"
+                        text="Hapus Semua"
+                        styleClass="btn-danger-ghost"
+                        onAction="#onClearHistory">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-trash" iconSize="12"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <Separator styleClass="pane-divider"/>
+
+            <!-- List history -->
+            <ListView fx:id="listHistory"
+                      styleClass="history-list"
+                      VBox.vgrow="ALWAYS"
+                      onMouseClicked="#onHistoryClicked">
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="10">
+                        <padding><Insets top="40" right="20" bottom="40" left="20"/></padding>
+                        <FontIcon iconLiteral="fas-clock" iconSize="32" styleClass="placeholder-icon"/>
+                        <Label text="Belum ada riwayat pencarian" styleClass="placeholder-subtitle"/>
+                    </VBox>
+                </placeholder>
+            </ListView>
+
+        </VBox>
+
+        <!-- Divider vertikal -->
+        <Separator orientation="VERTICAL" styleClass="vertical-divider"/>
+
+        <!-- KANAN: Keyword Suggestion -->
+        <VBox prefWidth="280" minWidth="220" spacing="0" styleClass="suggestion-pane">
+
+            <!-- Sub-header -->
+            <HBox styleClass="pane-header" alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets top="16" right="20" bottom="12" left="20"/></padding>
+                <FontIcon iconLiteral="fas-lightbulb" iconSize="14" styleClass="pane-header-icon-accent"/>
+                <Label text="Keyword Suggestion" styleClass="pane-title"/>
+            </HBox>
+
+            <Separator styleClass="pane-divider"/>
+
+            <!-- Info: keyword terpilih -->
+            <HBox fx:id="selectedKeywordBar"
+                  styleClass="selected-bar"
+                  alignment="CENTER_LEFT"
+                  spacing="8"
+                  visible="false"
+                  managed="false">
+                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                <Label text="Terkait dengan:" styleClass="selected-label"/>
+                <Label fx:id="lblSelectedKeyword" text="" styleClass="selected-keyword"/>
+            </HBox>
+
+            <!-- List suggestion -->
+            <ListView fx:id="listSuggestions"
+                      styleClass="suggestion-list"
+                      VBox.vgrow="ALWAYS"
+                      onMouseClicked="#onSuggestionClicked">
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="10">
+                        <padding><Insets top="40" right="16" bottom="40" left="16"/></padding>
+                        <FontIcon iconLiteral="fas-mouse-pointer" iconSize="28" styleClass="placeholder-icon"/>
+                        <Label text="Pilih riwayat untuk melihat suggestion"
+                               styleClass="placeholder-subtitle"
+                               wrapText="true"
+                               textAlignment="CENTER"/>
+                    </VBox>
+                </placeholder>
+            </ListView>
+
+            <!-- Tombol cari ulang -->
+            <VBox styleClass="suggestion-footer" spacing="8">
+                <padding><Insets top="12" right="16" bottom="16" left="16"/></padding>
+                <Button fx:id="btnSearchAgain"
+                        text="Cari Keyword Terpilih"
+                        styleClass="btn-primary"
+                        maxWidth="Infinity"
+                        disable="true"
+                        onAction="#onSearchAgain">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-search" iconSize="14" styleClass="btn-icon"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+</VBox>
